@@ -3784,6 +3784,7 @@ html.lenis, html.lenis body {
   color: var(--primary);
 }
 @media (max-width: 768px) {
+  .ht-typo-hero,
   .contact-typo-hero {
     font-size: clamp(2.6rem, 12.5vw, 4.8rem);
     line-height: 0.92;
@@ -3792,4 +3793,75 @@ html.lenis, html.lenis body {
   .education-row:hover {
     padding-left: 0.9rem;
   }
+}
+
+/* ==========================================================================
+   PROJECTS SHOWCASE — FULL DARK MODE THEME SUPPORT
+   ========================================================================== */
+
+.dark .ht-section-root {
+  --ht-blue: #233c63;
+  --ht-paper: #111318;
+  --ht-ink: #f3f4f6;
+  --ht-accent: #6ea8ff;
+}
+.dark .ht-post {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+.dark .ht-cover {
+  background: linear-gradient(155deg, #1b2f4d 0%, #15253e 55%, #0f1b2e 100%);
+}
+.dark .ht-copy {
+  color: rgba(243, 244, 246, 0.86);
+}
+.dark .ht-piece {
+  box-shadow: 0 0.5em 1.6em rgba(0, 0, 0, 0.45);
+}
+.dark .ht-piece-light {
+  background: #181c24;
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.dark .ht-piece-stack {
+  background: #1a1f29;
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.dark .ht-pc-tags span {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+.dark .ht-act-primary {
+  background: var(--ht-accent);
+  border-color: var(--ht-accent);
+  color: #0b0f17;
+}
+.dark .ht-act-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.dark .ht-act-secondary:hover {
+  background: #f3f4f6;
+  color: #111318;
+}
+.dark .ht-end {
+  background: linear-gradient(180deg, #1b2f4d 0%, #16263f 50%, #101b2e 100%);
+  color: #f3f4f6;
+}
+.dark .ht-post.light .ht-nav-btn {
+  background: rgba(24, 28, 36, 0.85);
+  color: #f3f4f6;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.dark .ht-post.light .ht-nav-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  color: #111318;
+}
+.dark .ht-post.light .ht-dot {
+  background: rgba(255, 255, 255, 0.25);
+}
+.dark .ht-post.light .ht-dot.active {
+  background: var(--ht-accent);
 }
