@@ -1,15 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUp, ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy, Download, ExternalLink, Github, Moon, Send, Sun, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, ChevronLeft, ChevronRight, Copy, Download, ExternalLink, Moon, Send, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import { SmoothCursor } from "@/registry/magicui/smooth-cursor";
-
-// Project images served from public/
-const trustRag = "/Project/Trustware Rag/homepage.png";
-const revenueRescue = "/Project/Resce-Recovery/homepage.png";
-const mambaTab = "/Project/Mambatab Credit/Screenshot 2026-01-25 130353.png";
-const recipeHaven = "/Project/Recipe-project/18.07.2026_02.24.20_REC.png";
+import { WebGLHeroField } from "@/components/WebGLHeroField";
+import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 
 // Certificate images — all 20 verified from public/certificates/
 const certServiceNow = "/certificates/servicenow.png";
@@ -33,65 +30,52 @@ const certSimplilearn = "/certificates/vibe-coding-simplilearn.png";
 const certCambridge = "/certificates/cambridge-linguaskill.png";
 const certAppliedMarketing = "/certificates/applied-marketing-in-higher-education-and-upskilling-certificate.png";
 
-const projects = [
-  {
-    n: "01",
-    title: "TrustRAG",
-    subtitle: "Trust-Aware Multi-Agent Consensus Framework",
-    kind: "AI / MULTI-AGENT RAG",
-    image: trustRag,
-    domain: "trustrag-consensus.vercel.app",
-    text: "Five specialized AI agents cross-examine evidence, evaluate consensus confidence, and eliminate hallucinations with traceable provenance.",
-    metrics: "5 AI Agents · Consensus Voting · 0.94 Faithfulness Score",
-    tags: ["LangChain", "Claude API", "Vector DB", "FastAPI", "React", "Python"],
-    demo: "https://major-project-trust-aware-consensus.vercel.app/",
-    github: "https://github.com/Mudavath-kumar/MAJOR-PROJECT-Trust-Aware-Consensus-Framework-for-Multi-Agent-RAG",
-  },
-  {
-    n: "02",
-    title: "RevenueRescue AI",
-    subtitle: "Autonomous Payment Recovery Engine",
-    kind: "FINTECH / AI AUTOMATION",
-    image: revenueRescue,
-    domain: "revenue-rescue-ai.vercel.app",
-    text: "A policy-gated automation platform that predicts churn risk, retries failed transactions via smart routing, and recovers revenue with audit logs and safety controls.",
-    metrics: "Auditable Risk Engine · Smart Retries · Enterprise UX",
-    tags: ["Next.js", "TypeScript", "AI Rules Engine", "Node.js", "TailwindCSS"],
-    demo: "https://revenue-rescue-ai-omega.vercel.app/",
-    github: "https://github.com/Mudavath-kumar/-RevenueRescue-AI",
-  },
-  {
-    n: "03",
-    title: "MambaTab",
-    subtitle: "Selective State-Space Model for Tabular Fraud",
-    kind: "DEEP LEARNING / RESEARCH",
-    image: mambaTab,
-    domain: "mambatab-ssm.research",
-    text: "Selective state-space fraud detection benchmarked across 284,000 transactions, capturing complex tabular interactions and achieving a 0.97 ROC-AUC.",
-    metrics: "284K Transactions · 0.97 ROC-AUC · Sub-ms Inference",
-    tags: ["PyTorch", "Mamba / SSM", "Python", "Scikit-Learn", "CUDA"],
-    demo: null,
-    github: "https://github.com/Mudavath-kumar/Mini-Project--3-2",
-  },
-  {
-    n: "04",
-    title: "Recipe Haven",
-    subtitle: "Curated Culinary Discovery Platform",
-    kind: "FULL STACK / MERN PLATFORM",
-    image: recipeHaven,
-    domain: "recipe-haven.vercel.app",
-    text: "A production MERN platform featuring secure JWT authentication, dynamic recipe composition, cloud media integration, and fast faceted search.",
-    metrics: "Secure JWT Auth · Cloud Storage · Full-Text Search",
-    tags: ["React", "Node.js", "Express", "MongoDB", "Cloudinary"],
-    demo: "https://v0-recipe-adding-platform.vercel.app/",
-    github: "https://github.com/Mudavath-kumar/recipe-adding-platform-01",
-  },
-];
+interface ExperienceItem {
+  year: string;
+  role: string;
+  org: string;
+  location?: string;
+  text: string;
+  highlights?: string[];
+  skills?: string[];
+  meta?: string;
+}
 
-const experience = [
-  { year: "JUN 2026 — PRESENT", role: "SDE Intern", org: "Spotnxt", text: "Building frontend visualizations, Go Fiber services and Obsidian tool plugins in Hyderabad." },
-  { year: "MAR 2026 — PRESENT", role: "System Administrator Intern", org: "ServiceNow", text: "Working with the Now Platform, IT service management and enterprise cloud workflows." },
-  { year: "MAY 2025 — PRESENT", role: "Trainee", org: "Smart Interviews", text: "Strengthening data structures, algorithms and practical problem-solving skills." },
+const experience: ExperienceItem[] = [
+  {
+    year: "JUN 2026 — PRESENT",
+    role: "SDE Intern",
+    org: "Spotnxt",
+    location: "Hyderabad, India",
+    text: "Building frontend visualizations, Go Fiber services and Obsidian tool plugins in Hyderabad.",
+  },
+  {
+    year: "APR 2026",
+    role: "Virtual Internship Program",
+    org: "ServiceNow University · AICTE & SmartBridge",
+    location: "Issued April 14, 2026 · Certificate ID: SNU2014684",
+    text: "Completed ServiceNow University Virtual Internship Program in collaboration with AICTE (Ministry of Education) and SmartBridge.",
+    highlights: [
+      "Welcome to ServiceNow & Micro Certification",
+      "Introduction to Agentic AI & ServiceNow Administration Fundamentals",
+      "Introduction to Flows & Automated Test Framework (ATF) Essentials",
+      "Get Started with Reports & Certified System Administrator (CSA) Exam Preparation",
+    ],
+    meta: "Signatories: Jayney Howson (SVP, ServiceNow) · Dr. Chandrasekhar Budda (CCO, AICTE) · Amarendar Katkam (CEO, SmartBridge)",
+  },
+  {
+    year: "MAR 2025 — PRESENT",
+    role: "Full-stack Developer Intern",
+    org: "AICTE · Edunet Foundation",
+    location: "Hyderabad, India",
+    text: "Developing a recipe sharing platform at Edunet Foundation, collaborating with team members to enhance user experience.",
+    highlights: [
+      "Developed a recipe sharing platform at Edunet Foundation, collaborating with team members to enhance user experience",
+      "Implemented innovative features to improve platform functionality and user engagement",
+      "Successfully launched the project, contributing to the growth of the foundation's online presence",
+    ],
+    skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"],
+  },
 ];
 
 const stats = [
@@ -170,57 +154,6 @@ export const Route = createFileRoute("/")({
   ] }), component: Portfolio,
 });
 
-/* Generative "neural field": nodes drift, link up, and bend toward the cursor. */
-function NeuralField() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = ref.current; if (!canvas) return;
-    const ctx = canvas.getContext("2d"); if (!ctx) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, raf = 0;
-    const mouse = { x: -9999, y: -9999 };
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    type P = { x: number; y: number; vx: number; vy: number };
-    let pts: P[] = [];
-    const resize = () => {
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(140, (w * h) / 9000));
-      pts = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 }));
-    };
-    const onMove = (e: MouseEvent) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
-    const draw = () => {
-      const fg = getComputedStyle(canvas).color;
-      ctx.clearRect(0, 0, w, h);
-      for (const p of pts) {
-        const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
-        if (d < 220) { p.vx += dx / d * .02; p.vy += dy / d * .02; }
-        p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
-      }
-      ctx.strokeStyle = fg; ctx.fillStyle = fg;
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        if (!a) continue;
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j];
-          if (!b) continue;
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) { ctx.globalAlpha = (1 - d / 130) * .35; ctx.lineWidth = .6; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-        }
-        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        ctx.globalAlpha = md < 160 ? 1 : .55; ctx.beginPath(); ctx.arc(a.x, a.y, md < 160 ? 2.4 : 1.4, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      if (!reduce) raf = requestAnimationFrame(draw);
-    };
-    resize(); draw();
-    window.addEventListener("resize", resize); window.addEventListener("mousemove", onMove);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("mousemove", onMove); };
-  }, []);
-  return <canvas ref={ref} className="neural-field" aria-hidden="true" />;
-}
-
 /* Animated number component that counts up on scroll */
 function AnimatedCounter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -269,15 +202,19 @@ function AnimatedCounter({ value, suffix, label }: { value: number; suffix: stri
 
 function Portfolio() {
   const root = useRef<HTMLDivElement>(null);
+  const lenisRef = useRef<Lenis | null>(null);
   const certificatePreview = useRef<HTMLDivElement>(null);
   const certificateTarget = useRef({ x: -800, y: -800 });
   const [dark, setDark] = useState(true);
   const [activeCertificate, setActiveCertificate] = useState<number | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [projectModalOpen, setProjectModalOpen] = useState(false);
   const [activeNav, setActiveNav] = useState<string>("top");
+  const [isScrolled, setIsScrolled] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [preloaderDone, setPreloaderDone] = useState(false);
+  const [preloaderPct, setPreloaderPct] = useState(0);
 
   // Contact form state (Formspree endpoint: https://formspree.io/f/mdekvbwo)
   const [formCategory, setFormCategory] = useState("Full-time Role");
@@ -287,11 +224,83 @@ function Portfolio() {
   const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [formErrorMsg, setFormErrorMsg] = useState("");
 
-  // Preloader timeout
+  // Preloader typographic percentage counter & editorial curtain reveal
   useEffect(() => {
-    const timer = setTimeout(() => setPreloaderDone(true), 1100);
-    return () => clearTimeout(timer);
+    const start = performance.now();
+    const duration = 1150;
+    let raf = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      setPreloaderPct(Math.round(eased * 100));
+      if (progress < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        timer = setTimeout(() => setPreloaderDone(true), 220);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
+
+  // Lenis Pure Inertia Smooth Scroll + GSAP ScrollTrigger sync
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = new Lenis({
+      lerp: 0.095,
+      smoothWheel: true,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.3,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const updateLenis = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
+
+    // Smooth anchor navigation via Lenis
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!target) return;
+      const hash = target.getAttribute("href");
+      if (!hash || hash === "#") return;
+      const dest = document.querySelector(hash);
+      if (dest) {
+        e.preventDefault();
+        lenis.scrollTo(dest as HTMLElement, { offset: -20 });
+      }
+    };
+    document.addEventListener("click", handleAnchorClick);
+
+    return () => {
+      document.removeEventListener("click", handleAnchorClick);
+      gsap.ticker.remove(updateLenis);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Pause Lenis scroll when any modal is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (lightboxIndex !== null || projectModalOpen) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [lightboxIndex, projectModalOpen]);
 
   // Theme setup
   useEffect(() => {
@@ -317,9 +326,10 @@ function Portfolio() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [lightboxIndex]);
 
-  // Scrollspy & Back-to-top visibility
+  // Scrollspy, floating navbar state & Back-to-top visibility
   useEffect(() => {
     const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
       setShowBackToTop(window.scrollY > 600);
       const sections = ["top", "about", "work", "capabilities", "experience", "certifications", "contact"];
       const scrollPos = window.scrollY + 200;
@@ -357,45 +367,65 @@ function Portfolio() {
       gsap.to(".hero-caption", { y: -80, opacity: 0, ease: "none", scrollTrigger: { trigger: ".video-hero", start: "top top", end: "60% top", scrub: 1 } });
       gsap.to(".hero-kicker", { y: -60, opacity: 0, ease: "none", scrollTrigger: { trigger: ".video-hero", start: "top top", end: "60% top", scrub: 1 } });
 
-      // Panel slides up
-      gsap.fromTo(".archive-panel", { y: "18vh" }, { y: 0, ease: "none", scrollTrigger: { trigger: ".archive-panel", start: "top bottom", end: "top top", scrub: 1.5 } });
+      // Section reveals
+      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
+        gsap.from(el, { y: 40, opacity: 0, duration: .9, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" } });
+      });
 
-      // Project cards
-      gsap.utils.toArray<HTMLElement>(".project-card").forEach((card, i) => {
-        gsap.fromTo(card,
-          { scale: .92, y: 60, opacity: 0 },
-          { scale: 1, y: 0, opacity: 1, ease: "power3.out",
-            scrollTrigger: { trigger: card, start: "top 92%", end: "center 65%", scrub: false, toggleActions: "play none none none" },
-            duration: 1.1, delay: i * 0.08 }
+      // Scroll-linked reading & kinetic font-tracking animations
+      gsap.utils.toArray<HTMLElement>(".archive-about h2, .archive-intro h2, .cap-head h2, .profiles-head h2").forEach((heading) => {
+        gsap.fromTo(heading,
+          { y: 36, opacity: 0, letterSpacing: "0.04em" },
+          { y: 0, opacity: 1, letterSpacing: "-0.02em", duration: 1.05, ease: "expo.out",
+            scrollTrigger: { trigger: heading, start: "top 86%", toggleActions: "play none none none" } }
         );
       });
 
-      // Project images parallax
-      gsap.utils.toArray<HTMLElement>(".project-screen-link img").forEach((img) => {
-        gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: "none",
-          scrollTrigger: { trigger: img.closest(".project-card"), start: "top bottom", end: "bottom top", scrub: 1.5 } });
-      });
-
-      // Section reveals
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
-        gsap.from(el, { y: 45, opacity: 0, duration: 1, ease: "power4.out",
-          scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" } });
+      gsap.utils.toArray<HTMLElement>(".archive-about p, .archive-intro p, .education-row p, .process-step p").forEach((para) => {
+        gsap.fromTo(para,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.85, ease: "power2.out",
+            scrollTrigger: { trigger: para, start: "top 90%", toggleActions: "play none none none" } }
+        );
       });
 
       // Manifesto word-by-word
       gsap.fromTo(".mword", { opacity: .08, y: 8 }, { opacity: 1, y: 0, stagger: .04, ease: "none",
         scrollTrigger: { trigger: ".manifesto", start: "top 72%", end: "bottom 40%", scrub: true } });
 
-      // Exp rows slide in
+      // Exp rows subtle entrance (immediateRender: false so they never get stuck blank)
       gsap.utils.toArray<HTMLElement>(".exp-row").forEach((row, i) => {
-        gsap.from(row, { x: -40, opacity: 0, duration: .9, ease: "power3.out",
-          scrollTrigger: { trigger: row, start: "top 90%", toggleActions: "play none none none" }, delay: i * 0.08 });
+        gsap.fromTo(
+          row,
+          { y: 20, opacity: 0.2 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            immediateRender: false,
+            delay: Math.min(i * 0.05, 0.2),
+            scrollTrigger: { trigger: row, start: "top 95%", once: true },
+          }
+        );
       });
 
-      // Cert rows staggered
+      // Cert rows subtle entrance
       gsap.utils.toArray<HTMLElement>(".cert-row").forEach((row, i) => {
-        gsap.from(row, { x: 30, opacity: 0, duration: .7, ease: "power3.out",
-          scrollTrigger: { trigger: row, start: "top 92%", toggleActions: "play none none none" }, delay: i * 0.04 });
+        gsap.fromTo(
+          row,
+          { x: 18, opacity: 0.25 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            immediateRender: false,
+            delay: Math.min(i * 0.025, 0.2),
+            scrollTrigger: { trigger: row, start: "top 96%", once: true },
+          }
+        );
       });
 
       // Outro contact reveal
@@ -417,9 +447,11 @@ function Portfolio() {
     }, root);
 
     const refresh = () => ScrollTrigger.refresh();
+    const refreshTimer = setTimeout(refresh, 350);
     document.fonts.ready.then(refresh).catch(() => undefined);
     window.addEventListener("load", refresh, { once: true });
     return () => {
+      clearTimeout(refreshTimer);
       context.revert();
       window.removeEventListener("load", refresh);
     };
@@ -438,22 +470,6 @@ function Portfolio() {
     setTimeout(() => setCopiedEmail(false), 2400);
   };
 
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -6;
-    const rotateY = ((x - centerX) / centerX) * 6;
-    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
-  };
-
-  const handleCardMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
-    e.currentTarget.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
-  };
-
   const moveCertificatePreview = (event: React.PointerEvent) => {
     if (event.pointerType === "touch") return;
     const width = certificatePreview.current?.offsetWidth || 280;
@@ -466,21 +482,21 @@ function Portfolio() {
     certificateTarget.current = { x, y };
   };
 
-  /* Preview card trails the pointer */
+  /* Preview card trails the pointer only while a certificate row is active */
   useEffect(() => {
     const preview = certificatePreview.current;
-    if (!preview) return;
+    if (!preview || activeCertificate === null || lightboxIndex !== null) return;
     let raf = 0;
-    const pos = { x: -800, y: -800 };
+    const pos = { x: certificateTarget.current.x, y: certificateTarget.current.y };
     const animate = () => {
-      pos.x += (certificateTarget.current.x - pos.x) * 0.15;
-      pos.y += (certificateTarget.current.y - pos.y) * 0.15;
+      pos.x += (certificateTarget.current.x - pos.x) * 0.18;
+      pos.y += (certificateTarget.current.y - pos.y) * 0.18;
       preview.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
       raf = requestAnimationFrame(animate);
     };
     raf = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [activeCertificate, lightboxIndex]);
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -520,49 +536,155 @@ function Portfolio() {
 
   return (
     <div ref={root} className="archive-shell">
-      {/* Preloader overlay */}
+      {/* 100x Editorial Typographical Motion & 5-Column Curtain Preloader */}
       <div className={`portfolio-preloader ${preloaderDone ? "preloader-hidden" : ""}`} aria-hidden="true">
-        <div className="preloader-content">
-          <div className="preloader-logo">MK<span>®</span></div>
-          <div className="preloader-bar"><div className="preloader-fill" /></div>
-          <span className="preloader-caption">SYSTEMS ONLINE · HYDERABAD</span>
+        <div className="preloader-columns">
+          <div className="preloader-col" style={{ transitionDelay: "0ms" }} />
+          <div className="preloader-col" style={{ transitionDelay: "85ms" }} />
+          <div className="preloader-col" style={{ transitionDelay: "40ms" }} />
+          <div className="preloader-col" style={{ transitionDelay: "125ms" }} />
+          <div className="preloader-col" style={{ transitionDelay: "170ms" }} />
+        </div>
+        <div className="preloader-grid-lines">
+          <span className="preloader-vline" style={{ left: "20%" }} />
+          <span className="preloader-vline" style={{ left: "40%" }} />
+          <span className="preloader-vline" style={{ left: "60%" }} />
+          <span className="preloader-vline" style={{ left: "80%" }} />
+          <span className="preloader-hline" style={{ top: "50%" }} />
+        </div>
+
+        {/* Giant Outlined + Liquid-Fill Typographic Numeral Watermark */}
+        <div className="preloader-watermark-wrap">
+          <span className="preloader-watermark-outline">
+            {String(preloaderPct).padStart(2, "0")}
+          </span>
+          <span
+            className="preloader-watermark-fill"
+            style={{ clipPath: `inset(${100 - preloaderPct}% 0 0 0)` }}
+          >
+            {String(preloaderPct).padStart(2, "0")}
+          </span>
+        </div>
+
+        {/* Opposing Kinetic Typographic Background Ribbons */}
+        <div className="preloader-bg-ribbons" aria-hidden="true">
+          <div className="preloader-ribbon preloader-ribbon-left">
+            <span>ARCHITECTURE · CODE · MOTION · PRECISION · SYSTEMS ·&nbsp;</span>
+            <span>ARCHITECTURE · CODE · MOTION · PRECISION · SYSTEMS ·&nbsp;</span>
+          </div>
+          <div className="preloader-ribbon preloader-ribbon-right">
+            <span>INTERFACES · INTELLIGENCE · CRAFT · PERFORMANCE ·&nbsp;</span>
+            <span>INTERFACES · INTELLIGENCE · CRAFT · PERFORMANCE ·&nbsp;</span>
+          </div>
+        </div>
+
+        <div className="preloader-hud">
+          <div className="preloader-hud-top">
+            <span className="preloader-tag">EDITION // 2026</span>
+            <span className="preloader-tag preloader-phase-pill">
+              {preloaderPct < 35
+                ? "01 — ARCHITECTING"
+                : preloaderPct < 75
+                ? "02 — CALIBRATING"
+                : "03 — LAUNCHING"}
+            </span>
+            <span className="preloader-tag">HYD · IN</span>
+          </div>
+
+          <div className="preloader-typo-stage">
+            <div className="preloader-kicker-wrap">
+              <span className="preloader-kicker">SYSTEMS &amp; INTERACTIVE DESIGN</span>
+            </div>
+            <div className="preloader-display-lockup">
+              <div className="preloader-word-mask">
+                <span className="preloader-word">
+                  {"DESIGNING".split("").map((ch, idx) => (
+                    <i key={idx} className="preloader-char" style={{ animationDelay: `${idx * 35}ms` }}>
+                      {ch}
+                    </i>
+                  ))}
+                </span>
+              </div>
+              <div className="preloader-word-mask preloader-word-row">
+                <span className="preloader-word preloader-word-delay">
+                  {"SYSTEMS".split("").map((ch, idx) => (
+                    <i key={idx} className="preloader-char" style={{ animationDelay: `${220 + idx * 35}ms` }}>
+                      {ch}
+                    </i>
+                  ))}
+                </span>
+                <span className="preloader-script-mark">in motion</span>
+              </div>
+            </div>
+            <div className="preloader-graphic-rule">
+              <div className="preloader-rule-fill" style={{ transform: `scaleX(${preloaderPct / 100})` }} />
+            </div>
+          </div>
+
+          <div className="preloader-hud-bottom">
+            <div className="preloader-marquee">
+              <div className="preloader-marquee-track">
+                <span>FULL-STACK ARCHITECTURE · APPLIED AI · INTERACTIVE MOTION · PRODUCTION SYSTEMS ·&nbsp;</span>
+                <span>FULL-STACK ARCHITECTURE · APPLIED AI · INTERACTIVE MOTION · PRODUCTION SYSTEMS ·&nbsp;</span>
+              </div>
+            </div>
+            <div className="preloader-big-pct">
+              {String(preloaderPct).padStart(2, "0")}<span>%</span>
+            </div>
+          </div>
         </div>
       </div>
 
       <SmoothCursor />
       <div className="scroll-progress" aria-hidden="true" />
 
-      {/* Header */}
-      <header className="archive-header" data-enter>
-        <div className="header-left">
-          <a className="archive-logo" href="#top" aria-label="Back to top">MK<span>®</span></a>
-          <div className="status-badge" title="Open to Full-Time SDE & AI roles worldwide">
-            <span className="status-dot-wrap">
-              <span className="status-ping" />
-              <span className="status-dot" />
-            </span>
-            <span className="status-label">OPEN TO WORK</span>
+      {/* Redesigned Floating Architectural Navbar + Clean MK Logo */}
+      <header className={`archive-header ${isScrolled ? "is-scrolled" : ""}`} data-enter>
+        <div className="header-inner">
+          <div className="header-left">
+            <a className="mk-brand-mark" href="#top" aria-label="Back to top">
+              <svg className="mk-pure-svg" viewBox="0 0 42 28" fill="none" aria-hidden="true">
+                <path d="M3 25V3L12.5 17L22 3V25" className="mk-path-m" />
+                <path d="M27.5 3V25M27.5 14.5L38 3M31 11.5L39 25" className="mk-path-k" />
+              </svg>
+            </a>
           </div>
-        </div>
 
-        <nav className="archive-nav">
-          <a href="#about" className={activeNav === "about" ? "is-active" : ""}>ABOUT</a>
-          <a href="#work" className={activeNav === "work" ? "is-active" : ""}>[ WORK ]</a>
-          <a href="#experience" className={activeNav === "experience" ? "is-active" : ""}>EXPERIENCE</a>
-          <a href="#certifications" className={activeNav === "certifications" ? "is-active" : ""}>CERTS</a>
-          <a href="#contact" className={activeNav === "contact" ? "is-active" : ""}>CONTACT</a>
-          <a href="/Mudavath_Kumar_Resume-.pdf" target="_blank" rel="noreferrer" className="resume-btn">
-            <Download style={{ width: 13, height: 13 }} /> RESUME
-          </a>
-          <button onClick={toggleTheme} aria-label={dark ? "Use light theme" : "Use dark theme"}>
-            {dark ? <Sun /> : <Moon />}
-          </button>
-        </nav>
+          <nav className="archive-nav" aria-label="Primary navigation">
+            <a href="#about" className={`nav-item ${activeNav === "about" ? "is-active" : ""}`}>
+              <span className="nav-text" data-label="ABOUT">ABOUT</span>
+            </a>
+            <a href="#work" className={`nav-item ${activeNav === "work" ? "is-active" : ""}`}>
+              <span className="nav-text" data-label="WORK">WORK</span>
+            </a>
+            <a href="#experience" className={`nav-item ${activeNav === "experience" ? "is-active" : ""}`}>
+              <span className="nav-text" data-label="EXPERIENCE">EXPERIENCE</span>
+            </a>
+            <a href="#certifications" className={`nav-item ${activeNav === "certifications" ? "is-active" : ""}`}>
+              <span className="nav-text" data-label="CERTS">CERTS</span>
+            </a>
+            <a href="#contact" className={`nav-item ${activeNav === "contact" ? "is-active" : ""}`}>
+              <span className="nav-text" data-label="CONTACT">CONTACT</span>
+            </a>
+            <a href="/Mudavath_Kumar_Resume-.pdf" target="_blank" rel="noreferrer" className="resume-btn">
+              <Download style={{ width: 13, height: 13 }} />
+              <span>RESUME</span>
+            </a>
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              aria-label={dark ? "Use light theme" : "Use dark theme"}
+            >
+              {dark ? <Sun /> : <Moon />}
+            </button>
+          </nav>
+        </div>
       </header>
 
       {/* Hero Section */}
       <section id="top" className="video-hero">
-        <NeuralField />
+        <WebGLHeroField dark={dark} />
         <div className="hero-kicker" data-enter>FULL STACK DEVELOPER<br />AI / LLM / RAG ENGINEER</div>
         <p className="hero-caption" data-enter>
           Building dependable intelligent systems through deliberate code, strong product thinking and expressive interfaces.
@@ -597,85 +719,7 @@ function Portfolio() {
           <p>Selected engineering systems across<br />AI agents, deep learning, and full-stack platforms.</p>
         </div>
 
-        <div className="projects-showcase">
-          {projects.map((project, index) => (
-            <article
-              className={`project-card ${index % 2 === 1 ? "card-reversed" : ""}`}
-              key={project.title}
-              onMouseMove={handleCardMouseMove}
-              onMouseLeave={handleCardMouseLeave}
-            >
-              <div className="project-display">
-                <div className="browser-bar">
-                  <div className="browser-dots">
-                    <span className="b-dot b-close" />
-                    <span className="b-dot b-min" />
-                    <span className="b-dot b-max" />
-                  </div>
-                  <div className="browser-url">
-                    <span className="browser-lock">🔒</span>
-                    <span>{project.domain}</span>
-                  </div>
-                  <span className="browser-num">{project.n}</span>
-                </div>
-
-                <a
-                  href={project.demo || project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-screen-link"
-                  aria-label={`Open ${project.title}`}
-                >
-                  <img
-                    src={project.image}
-                    alt={`${project.title} project interface`}
-                    width={1280}
-                    height={800}
-                    loading="lazy"
-                  />
-                  <div className="screen-hover-badge">
-                    <span>{project.demo ? "OPEN LIVE DEMO ↗" : "EXPLORE REPOSITORY ↗"}</span>
-                  </div>
-                </a>
-              </div>
-
-              <div className="project-details">
-                <div className="project-header-meta">
-                  <span className="project-num-tag">{project.n}</span>
-                  <span className="project-category">{project.kind}</span>
-                </div>
-
-                <h3 className="project-main-title">{project.title}</h3>
-                <h4 className="project-tagline">{project.subtitle}</h4>
-                <p className="project-summary">{project.text}</p>
-
-                <div className="project-metrics-banner">
-                  <span className="metrics-label">BENCHMARK / HIGHLIGHT</span>
-                  <strong className="metrics-val">{project.metrics}</strong>
-                </div>
-
-                <div className="project-tags-list">
-                  {project.tags.map((t) => (
-                    <span key={t} className="tech-badge">{t}</span>
-                  ))}
-                </div>
-
-                <div className="project-button-row">
-                  {project.demo && (
-                    <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary-action">
-                      <span>LIVE DEMO</span>
-                      <ArrowUpRight style={{ width: 14, height: 14 }} />
-                    </a>
-                  )}
-                  <a href={project.github} target="_blank" rel="noreferrer" className="btn-secondary-action">
-                    <Github style={{ width: 14, height: 14 }} />
-                    <span>CODE</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectsShowcase onModalToggle={setProjectModalOpen} />
 
         {/* Animated Counter Stats */}
         <section className="archive-stats">
@@ -722,11 +766,34 @@ function Portfolio() {
         <section id="experience" className="archive-exp">
           <span className="reveal">EXPERIENCE</span>
           {experience.map((e) => (
-            <div className="exp-row reveal" key={e.org}>
+            <div className="exp-row" key={`${e.org}-${e.role}`}>
               <span>{e.year}</span>
               <h3>{e.role}</h3>
-              <strong>{e.org}</strong>
-              <p>{e.text}</p>
+              <div className="exp-org-col">
+                <strong>{e.org}</strong>
+                {e.location && <small className="exp-location">{e.location}</small>}
+              </div>
+              <div className="exp-detail-col">
+                <p>{e.text}</p>
+                {e.highlights && e.highlights.length > 0 && (
+                  <ul className="exp-highlights">
+                    {e.highlights.map((item) => (
+                      <li key={item}>
+                        <span className="exp-check" aria-hidden="true">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {e.skills && e.skills.length > 0 && (
+                  <div className="exp-skills">
+                    {e.skills.map((skill) => (
+                      <span key={skill} className="exp-skill-pill">{skill}</span>
+                    ))}
+                  </div>
+                )}
+                {e.meta && <p className="exp-meta">{e.meta}</p>}
+              </div>
             </div>
           ))}
         </section>
@@ -825,14 +892,25 @@ function Portfolio() {
         </section>
       </main>
 
-      {/* Outro & Interactive Contact Section */}
+      {/* Outro & Typographical Contact Section */}
       <section id="contact" className="archive-outro">
         <div className="view-overlay" aria-hidden="true" />
         
         <div className="contact-top">
-          <p className="contact-avail">AVAILABLE FOR SOFTWARE ENGINEERING OPPORTUNITIES</p>
-          <a href="mailto:kc893825@gmail.com" className="contact-headline">
-            LET’S<br />BUILD.<ArrowUpRight />
+          <div className="contact-kicker-row">
+            <p className="contact-avail">04 / AVAILABLE FOR SOFTWARE ENGINEERING &amp; AI ROLES</p>
+            <span className="contact-coord">17.3850° N · 78.4867° E</span>
+          </div>
+          <a href="mailto:kc893825@gmail.com" className="contact-headline contact-typo-hero">
+            <span className="ct-line">LET&apos;S</span>
+            <span className="ct-line ct-line-mix">
+              <span>BUILD</span>
+              <em className="ct-script">something</em>
+            </span>
+            <span className="ct-line ct-line-end">
+              <span>REMARKABLE.</span>
+              <ArrowUpRight className="ct-arrow" />
+            </span>
           </a>
         </div>
 
@@ -1048,7 +1126,13 @@ function Portfolio() {
       <button
         type="button"
         className={`back-to-top-btn ${showBackToTop ? "is-shown" : ""}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(0);
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }}
         aria-label="Back to top"
       >
         <ArrowUp style={{ width: 18, height: 18 }} />
